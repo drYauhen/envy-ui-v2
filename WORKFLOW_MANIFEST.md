@@ -277,7 +277,7 @@ When assisting with architecture, structure, or implementation, the assistant mu
 
 Editor-Specific Configuration
 
-Some editors may support project-specific configuration files (e.g., `.cursorrules` for Cursor IDE). These files are optional and serve as convenience wrappers that reference this manifest. They should not contain rules that are not already present in this document.
+Some editors may support project-specific configuration files (for example, Cursor or Claude Code rule files). These files are optional and serve as convenience wrappers that reference this manifest. They should not contain rules that are not already present in this document.
 
 If an editor-specific configuration file exists, it should:
 	•	Reference this WORKFLOW_MANIFEST.md as the source of truth

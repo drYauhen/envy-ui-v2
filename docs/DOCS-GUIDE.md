@@ -64,22 +64,22 @@ Docs are organized by section. Each section can have an overview story that list
   - `stories/docs/adr/ADR-0001-react-aria-headless.stories.tsx`
 - **Export names:** camelCase (e.g., `ReactAriaasHeadlessAccessibilityFoundation`)
 
-### Architecture документы:
+### Architecture documents:
 - **Markdown:** `docs/architecture/ARCH-category-XXX-description.md`
 - **Stories:** `stories/docs/architecture/ARCH-category-XXX-description.stories.tsx`
 - **Examples:**
   - `docs/architecture/ARCH-tokens-001-color-system-architecture-rules.md`
   - `stories/docs/architecture/ARCH-tokens-001-color-system-architecture-rules.stories.tsx`
-- **Export names:** PascalCase с префиксом (e.g., `ARCHTokens001ColorSystemArchitectureRules`)
+- **Export names:** PascalCase with prefix (e.g., `ARCHTokens001ColorSystemArchitectureRules`)
 
-### Будущие секции:
-Следуют **Architecture паттерну** с соответствующими префиксами:
-- `WORK-*` для workflows
-- `GUIDE-*` для guides
-- `TOKEN-*` для tokens
-- И т.д.
+### Future sections:
+Follow the **Architecture pattern** with matching prefixes:
+- `WORK-*` for workflows
+- `GUIDE-*` for guides
+- `TOKEN-*` for tokens
+- And so on.
 
-**Все секции должны иметь consistent именование файлов и структуру.**
+**All sections must use consistent file naming and structure.**
 
 ## Workflow for New Document
 

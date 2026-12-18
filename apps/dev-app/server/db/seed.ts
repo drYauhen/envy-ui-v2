@@ -2,14 +2,14 @@ import { initDatabase, getDatabase, sectionQueries, itemQueries, pageContentQuer
 
 const db = initDatabase();
 
-// Проверить, есть ли уже данные
+// Check whether data already exists
 const existingSections = sectionQueries.getAll(db);
 if (existingSections.length > 0) {
   console.log('⚠️  Database already has data, skipping seed');
   process.exit(0);
 }
 
-// Создать секции навигации (как в Storybook)
+// Create navigation sections (mirrors Storybook)
 const sections = [
   { key: 'plans', title: 'Plans', orderIndex: 0 },
   { key: 'projects', title: 'Projects', orderIndex: 1 },
@@ -21,7 +21,7 @@ sections.forEach(section => {
   sectionQueries.create(db, section);
 });
 
-// Создать элементы меню (как в Storybook)
+// Create menu items (mirrors Storybook)
 const items = [
   // Plans section
   { sectionKey: 'plans', key: 'view-edit-plan', label: 'View/Edit Plan', icon: 'plan', orderIndex: 0 },
@@ -54,7 +54,7 @@ items.forEach(item => {
   });
 });
 
-// Создать контент для каждой страницы
+// Create content for each page
 const pageContents = items.map(item => ({
   pageKey: item.key,
   title: item.label,

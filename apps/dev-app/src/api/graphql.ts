@@ -33,7 +33,7 @@ async function graphqlRequest<T>(
   return result.data;
 }
 
-// Query для получения навигации
+// Query: fetch navigation
 export const GET_NAVIGATION = `
   query GetNavigation {
     navigation {
@@ -55,7 +55,7 @@ export const GET_NAVIGATION = `
   }
 `;
 
-// Mutation для обновления элемента
+// Mutation: update a menu item
 export const UPDATE_NAVIGATION_ITEM = `
   mutation UpdateNavigationItem($id: Int!, $label: String, $icon: String, $badge: String) {
     updateNavigationItem(id: $id, label: $label, icon: $icon, badge: $badge) {
@@ -103,7 +103,7 @@ export async function updateNavigationItem(
   return data.updateNavigationItem;
 }
 
-// Query для получения контента страницы
+// Query: fetch page content
 export const GET_PAGE_CONTENT = `
   query GetPageContent($pageKey: String!) {
     pageContent(pageKey: $pageKey) {

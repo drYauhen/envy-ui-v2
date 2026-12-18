@@ -21,7 +21,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    // Обновить selected state при изменении роута
+    // Update selected state when the route changes
     const currentKey = location.pathname.replace('/', '') || 'home';
     setSections(prevSections => 
       prevSections.map(section => ({
@@ -39,7 +39,7 @@ function AppContent() {
       const navData = await getNavigation();
       setNavigationData(navData);
       
-      // Преобразовать данные из GraphQL в формат SideNav
+      // Map GraphQL data to the SideNav format
       const formattedSections: SideNavSection[] = navData.map(section => {
         const filteredItems = section.items
           .filter(item => item.isActive && !item.isDisabled)
@@ -51,7 +51,7 @@ function AppContent() {
             badge: item.badge ? (isNaN(Number(item.badge)) ? item.badge : Number(item.badge)) : undefined,
             isSelected: location.pathname === `/${item.key}` || (location.pathname === '/' && item.key === 'home'),
             onAction: () => {
-              // Использовать routePath если есть, иначе key
+              // Use routePath if present, otherwise key
               const path = item.routePath || `/${item.key}`;
               navigate(path);
             },
@@ -67,7 +67,7 @@ function AppContent() {
       setSections(formattedSections);
     } catch (error) {
       console.error('Failed to load navigation:', error);
-      // Fallback к дефолтным данным
+      // Fall back to default data
       setSections([{
         items: [
           {
