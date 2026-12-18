@@ -133,7 +133,7 @@ function ContextThemeSwitcher() {
       <IconButton title="Context themes & Layer generation" aria-label="Context themes" active={isOpen}>
         <span
           aria-hidden="true"
-          data-eui-icon="envisio-logo"
+          data-eui-icon="brand-logo"
           style={{ fontSize: '14px' }}
         />
       </IconButton>

@@ -83,11 +83,11 @@
     "tags": ["exclamation", "warning", "alert", "error", "circle"],
     "description": "Exclamation circle icon for warnings and error states"
   },
-  "envisio-logo": {
+  "brand-logo": {
     "category": "semantic",
     "subcategory": "brand",
-    "tags": ["envisio", "logo", "brand", "mark"],
-    "description": "Envisio logo mark for brand representation"
+    "tags": ["logo", "brand", "mark"],
+    "description": "Placeholder brand logo mark (layered stack)"
   },
   "swap": {
     "category": "ui",
