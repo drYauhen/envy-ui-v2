@@ -2,13 +2,17 @@
 
 **Status:** Proposed (Evolutionary)
 **Date:** 2026-01-07
-**Last Updated:** 2026-01-07
+**Last Updated:** 2026-04-15
 **Owner:** Eugene Goncharov
 **Assistance:** AI-assisted drafting (human-reviewed)
 **Related:**
 - [ADR-0022](ADR-0022-storybook-model-ai-agent-oriented-architecture.md) — Storybook Model as AI-Agent-Oriented Architecture Layer
 - [ADR-0035](ADR-0035-css-naming-conventions-class-names-vs-data-attributes.md) — CSS Naming Conventions - Class Names vs Data Attributes
 - [ADR-0015](ADR-0015-token-first-contract-layer-and-renderer-agnostic-model.md) — Token-First Contract Layer and Renderer-Agnostic Model
+- [ADR-0044](./ADR-0044-component-contract-definition-and-agent-consumption.md) — Component Contract Definition and Agent Consumption
+- [ADR-0046](./ADR-0046-ai-agent-readiness-reflection-from-milestone-driven-agent-research.md) — AI Agent Readiness Reflection from Milestone-Driven Agent Research
+- [ADR-0052](./ADR-0052-ide-agentic-shift-cursor-3-signal-and-envy-ui-v2.md) — IDE Agentic Shift (Cursor 3 Signal) and Envy UI v2
+- [ADR-0053](./ADR-0053-mcp-knowledge-layer-integration-for-dependency-ecosystems.md) — MCP Knowledge-Layer Integration for Dependency Ecosystems
 
 ---
 
@@ -22,7 +26,7 @@ AI agents have different needs than human developers:
 - **Runtime queryable information** instead of static type analysis only
 - **Discoverable patterns** and component relationships
 
-Current state: Envy UI has AI-friendly patterns (consistent naming, good TypeScript types, predictable structure) but lacks AI-first architecture (no machine-readable metadata layer, no explicit runtime contracts).
+Current state: Envy UI has AI-friendly patterns (consistent naming, good TypeScript types, predictable structure) but lacks AI-first architecture (no machine-readable metadata layer, no explicit runtime contracts). Later architectural follow-ups partially close this gap through contract formalization and agent-readiness governance (see [ADR-0044](./ADR-0044-component-contract-definition-and-agent-consumption.md), [ADR-0046](./ADR-0046-ai-agent-readiness-reflection-from-milestone-driven-agent-research.md), [ADR-0052](./ADR-0052-ide-agentic-shift-cursor-3-signal-and-envy-ui-v2.md), [ADR-0053](./ADR-0053-mcp-knowledge-layer-integration-for-dependency-ecosystems.md)).
 
 ---
 
@@ -64,7 +68,7 @@ This vision will be achieved incrementally through four phases:
 - Export variant enums as const arrays
 - Create lightweight component registry
 - Make types runtime-queryable
-- Pilot with Button, Divider components
+- Pilot with Button and Divider as representative components (architecture scope is broader than these examples)
 
 **Phase 2: Story Metadata Enhancement**
 - Add aiMetadata to story parameters
@@ -198,13 +202,13 @@ The following will be answered through implementation and real-world usage:
 ## Implementation Roadmap
 
 ### Phase 1 (Week 1): Type Export Strategy
-- Export variant const arrays in Button, Divider
+- Export variant const arrays in representative pilot components (Button, Divider), then apply the pattern across the component set
 - Create `src/ui/registry.ts` with lightweight metadata
 - Update exports in `src/ui/index.ts`
 - Validate with actual usage
 
 ### Phase 2 (Week 2-3): Story Metadata
-- Add `aiMetadata` to Button, Divider stories
+- Add `aiMetadata` to representative pilot stories (Button, Divider), then generalize to additional stories
 - Document common patterns
 - Include accessibility info
 - Test with AI agents
@@ -214,7 +218,7 @@ The following will be answered through implementation and real-world usage:
 - Based on real story usage
 - Add to registry as `compositionPatterns`
 
-### Phase 4 (After Pilots): Evolution
+### Phase 4 (After Representative Pilots): Evolution
 - Evaluate what worked
 - Update this ADR based on learnings
 - Update or supersede [ADR-0022](ADR-0022-storybook-model-ai-agent-oriented-architecture.md)
@@ -238,7 +242,7 @@ The following will be answered through implementation and real-world usage:
 
 ### Status of [ADR-0022](ADR-0022-storybook-model-ai-agent-oriented-architecture.md)
 - Remains "Proposed (Exploratory)"
-- Will be updated or superseded after ADR-0036 pilots complete
+- Will be updated or superseded after ADR-0036 representative pilots complete
 - Original vision informs pragmatic approach
 - Common sense over rigid implementation
 
@@ -291,3 +295,15 @@ When implementing phases 1-4:
 - Update this ADR with learnings
 
 This ensures future decisions are based on experience, not theory.
+
+## References
+
+### Internal Documents
+
+- [ADR-0015](ADR-0015-token-first-contract-layer-and-renderer-agnostic-model.md) — Token-First Contract Layer and Renderer-Agnostic Model
+- [ADR-0022](ADR-0022-storybook-model-ai-agent-oriented-architecture.md) — Storybook Model as AI-Agent-Oriented Architecture Layer
+- [ADR-0035](ADR-0035-css-naming-conventions-class-names-vs-data-attributes.md) — CSS Naming Conventions - Class Names vs Data Attributes
+- [ADR-0044](./ADR-0044-component-contract-definition-and-agent-consumption.md) — Component Contract Definition and Agent Consumption
+- [ADR-0046](./ADR-0046-ai-agent-readiness-reflection-from-milestone-driven-agent-research.md) — AI Agent Readiness Reflection from Milestone-Driven Agent Research
+- [ADR-0052](./ADR-0052-ide-agentic-shift-cursor-3-signal-and-envy-ui-v2.md) — IDE Agentic Shift (Cursor 3 Signal) and Envy UI v2
+- [ADR-0053](./ADR-0053-mcp-knowledge-layer-integration-for-dependency-ecosystems.md) — MCP Knowledge-Layer Integration for Dependency Ecosystems

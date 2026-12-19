@@ -1,10 +1,14 @@
 # Scripts Reference
 
 **Document ID:** workflow-scripts-reference
-**Last Updated:** 2026-01-15
+**Status:** Active
+**Date:** 2026-04-04
+**Last Updated:** 2026-04-04
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Workflow
 
-
+---
 This document lists the root-level npm scripts and how they are intended to be used.
 
 ## Conventions
@@ -47,12 +51,17 @@ Script groups: Documentation, ADRs, Tokens, Tailwind, Icons, Figma, Dev App, Sto
 ## Tokens
 
 - `tokens:build`: Build tokens via Style Dictionary (platform outputs; not canonical CSS).
-- `tokens:build:canonical`: Build canonical CSS via `scripts/generate-canonical-css.mjs`.
+- `tokens:build:sd`: Build Style Dictionary platform outputs. The themed CSS formatter writes `generated/css/tokens.themed.css`. Resolver raw-alias normalization is always-on for resolver targets and unresolved references fail the build (no fail-soft fallback path).
+- `tokens:build:canonical`: Build canonical CSS via Style Dictionary canonical platforms.
+- `tokens:build:canonical:sd`: Explicit canonical build via Style Dictionary canonical platforms.
 - `tokens:build:tokenstudio`: Build Token Studio export (legacy/experimental; may be broken).
 - `tokens:build:figma`: Build Figma outputs for all contexts.
 - `tokens:build:figma:app`: Build Figma outputs for app context.
 - `tokens:build:figma:website`: Build Figma outputs for website context (canonical; `web` renamed to `website`).
 - `tokens:build:figma:report`: Build Figma outputs for report context.
+- `resolver:check`: CI-ready resolver integrity check (schema + phase validations + canonical build + themed CSS snapshot regression).
+- `resolver:validate:schema`: Validate all `*.resolver.json` files against local JSON schema (`schemas/dtcg-resolver-2025.10.schema.json`).
+- `resolver:verify:themed-css-snapshot`: Verify `css/variables-themed` output against fixture snapshot (`-- --update` to refresh intentionally).
 - `tokens:copy-readme`: Copy tokens [README](README.md) to public docs.
 - `tokens:generate-docs`: Generate token reference docs.
 - `tokens:generate-metadata`: Generate token metadata files.

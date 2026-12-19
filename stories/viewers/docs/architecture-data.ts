@@ -19,13 +19,27 @@ export const architectures: DocMetadata[] = [
     "storybookId": "docs-architecture--arch-accessibility-num-001-accessibility-reference"
   },
   {
+    "number": "002",
+    "title": "Regulatory Baseline Audit 2026 04",
+    "category": "architecture",
+    "majorCategory": "ACCESSIBILITY",
+    "status": "Active",
+    "date": "2026-04-08",
+    "lastUpdated": "2026-04-08",
+    "owner": "Eugene Goncharov",
+    "assistance": "AI-assisted drafting (human-reviewed)",
+    "exportName": "ArchAccessibilityNum002RegulatoryBaselineAudit202604",
+    "markdownPath": "/docs/architecture/ARCH-accessibility-002-regulatory-baseline-audit-2026-04.md",
+    "storybookId": "docs-architecture--arch-accessibility-num-002-regulatory-baseline-audit-202604"
+  },
+  {
     "number": "001",
     "title": "Component CSS Architecture",
     "category": "architecture",
     "majorCategory": "COMPONENTS",
     "status": "Mandatory",
     "date": "2026-01-15",
-    "lastUpdated": "2026-01-14",
+    "lastUpdated": "2026-04-07",
     "owner": "Eugene Goncharov",
     "assistance": "AI-assisted drafting (human-reviewed)",
     "exportName": "ArchComponentsNum001ComponentCssArchitecture",
@@ -67,6 +81,9 @@ export const architectures: DocMetadata[] = [
     "majorCategory": "I18N",
     "status": "Proposed",
     "date": "2026-01-25",
+    "lastUpdated": "2026-01-25",
+    "owner": "Eugene Goncharov",
+    "assistance": "AI-assisted drafting (human-reviewed)",
     "exportName": "ArchI18nNum001TranslationArchitecture",
     "markdownPath": "/docs/architecture/ARCH-i18n-001-translation-architecture.md",
     "storybookId": "docs-architecture--arch-i-18-n-num-001-translation-architecture"
@@ -218,7 +235,7 @@ export const architectures: DocMetadata[] = [
     "majorCategory": "TOKENS",
     "status": "Draft",
     "date": "2026-01-15",
-    "lastUpdated": "2026-01-14",
+    "lastUpdated": "2026-04-04",
     "owner": "Eugene Goncharov",
     "assistance": "AI-assisted drafting (human-reviewed)",
     "exportName": "ArchTokensNum002CssTokenOutputRules",
@@ -232,7 +249,7 @@ export const architectures: DocMetadata[] = [
     "majorCategory": "TOKENS",
     "status": "Draft",
     "date": "2026-01-15",
-    "lastUpdated": "2026-01-14",
+    "lastUpdated": "2026-04-04",
     "owner": "Eugene Goncharov",
     "assistance": "AI-assisted drafting (human-reviewed)",
     "exportName": "ArchTokensNum003TokenArchitecture",
@@ -252,5 +269,19 @@ export const architectures: DocMetadata[] = [
     "exportName": "ArchTokensNum004TokenUsageRules",
     "markdownPath": "/docs/architecture/ARCH-tokens-004-token-usage-rules.md",
     "storybookId": "docs-architecture--arch-tokens-num-004-token-usage-rules"
+  },
+  {
+    "number": "005",
+    "title": "Signal Pattern Authoring Rules",
+    "category": "architecture",
+    "majorCategory": "TOKENS",
+    "status": "Active",
+    "date": "2026-04-06",
+    "lastUpdated": "2026-04-08",
+    "owner": "Eugene Goncharov",
+    "assistance": "AI-assisted drafting (human-reviewed)",
+    "exportName": "ArchTokensNum005SignalPatternAuthoringRules",
+    "markdownPath": "/docs/architecture/ARCH-tokens-005-signal-pattern-authoring-rules.md",
+    "storybookId": "docs-architecture--arch-tokens-num-005-signal-pattern-authoring-rules"
   }
 ];

@@ -18,12 +18,13 @@ function PageContent() {
       setLoading(false);
       return;
     }
+    const currentPageKey = pageKey;
 
     async function loadContent() {
       try {
         setLoading(true);
         
-        // Загрузить информацию о странице из навигации
+        // Load page info from navigation
         const navData = await getNavigation();
         let foundPage: { label: string; icon?: string; sectionTitle?: string } | null = null;
         
@@ -41,16 +42,16 @@ function PageContent() {
         
         setPageInfo(foundPage);
         
-        // Попытаться загрузить контент из БД
+        // Try to load content from the database
         try {
-          const pageContent = await getPageContent(pageKey);
+          const pageContent = await getPageContent(currentPageKey);
           setContent(pageContent);
         } catch (err) {
-          // Если контент не найден, это нормально - покажем placeholder
+          // Missing content is fine: show a placeholder
           setContent(null);
         }
       } catch (err) {
-        // Если навигация не загрузилась, все равно покажем placeholder
+        // If navigation failed to load, still show a placeholder
         setPageInfo(null);
         setContent(null);
       } finally {
@@ -74,7 +75,7 @@ function PageContent() {
     );
   }
 
-  // Используем данные из навигации или контента из БД
+  // Use navigation data or content from the database
   const title = content?.title || pageInfo?.label || pageKey || 'Page';
   const sectionTitle = pageInfo?.sectionTitle;
   const icon = pageInfo?.icon || (content?.metadata ? JSON.parse(content.metadata).icon : undefined);
@@ -163,4 +164,3 @@ function PageContent() {
 }
 
 export default PageContent;
-

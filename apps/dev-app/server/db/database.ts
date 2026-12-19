@@ -12,10 +12,10 @@ export function initDatabase() {
   const dbPath = join(__dirname, 'database.sqlite');
   db = new Database(dbPath);
   
-  // Включить foreign keys
+  // Enable foreign keys
   db.pragma('foreign_keys = ON');
   
-  // Инициализировать схему
+  // Initialize schema
   const schema = readFileSync(join(__dirname, 'init.sql'), 'utf-8');
   db.exec(schema);
   
@@ -30,7 +30,7 @@ export function getDatabase(): Database.Database {
   return db;
 }
 
-// Методы для работы с секциями
+// Section queries
 export const sectionQueries = {
   getAll: (db: Database.Database) => {
     return db.prepare('SELECT * FROM navigation_sections ORDER BY order_index ASC').all();
@@ -57,7 +57,7 @@ export const sectionQueries = {
   },
 };
 
-// Методы для работы с элементами меню
+// Menu item queries
 export const itemQueries = {
   getBySection: (db: Database.Database, sectionKey: string) => {
     return db.prepare(`
@@ -131,7 +131,7 @@ export const itemQueries = {
   },
 };
 
-// Методы для работы с контентом страниц
+// Page content queries
 export const pageContentQueries = {
   getByKey: (db: Database.Database, pageKey: string) => {
     return db.prepare('SELECT * FROM page_content WHERE page_key = ?').get(pageKey);

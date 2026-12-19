@@ -3,7 +3,7 @@
 **Document ID:** ARCH-tokens-003-token-architecture
 **Status:** Draft
 **Date:** 2026-01-15
-**Last Updated:** 2026-01-14
+**Last Updated:** 2026-04-04
 **Owner:** Eugene Goncharov
 **Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Architecture Rules (Binding)
@@ -26,13 +26,25 @@ The Envy UI token system is a comprehensive design token architecture that suppo
 ## Core Principles
 
 1. **Canonical Resolution Chain** - Primitives → Raw → Semantics → Themes → Components
-2. **DTCG Compliance** - Follows Design Tokens Community Group [2025](../steps/2025-12-20-step.md).10 specification
+2. **DTCG Compliance** - Follows Design Tokens Community Group [2025.10](../steps/2025-12-20-step.md) specification
 3. **Multi-Context Support** - Independent token structures for different use cases
 4. **Zero Literal Leaks** - All literal values live only in primitives
 5. **Zero Self-Aliases** - No `x -> {x}` references anywhere in canon
 6. **Directory Classification** - Clear separation of canon/knowledge/legacy
 7. **Type Safety** - Generated TypeScript types for all tokens
 8. **Developer Experience** - Rich tooling, validation, and documentation
+
+## Resolver Orchestration (Implemented)
+
+- Resolver documents are the canonical composition contract for active targets.
+- Resolver files: `tokens/knowledge/resolver/*.resolver.json`.
+- Resolver schema: `schemas/dtcg-resolver-2025.10.schema.json`.
+- Canonical build path is SD-first: `npm run tokens:build:canonical` (delegates to `tokens:build:canonical:sd`).
+- Resolver validation path:
+  - `npm run resolver:validate:schema`
+  - `npm run resolver:check`
+
+For operational details, use [WORKFLOW-009](../workflows/WORKFLOW-009-resolver-migration-workflow.md).
 
 ## Canonical Token Architecture
 
@@ -256,7 +268,7 @@ The accessibility theme provides WCAG 2.2 AA compliance with:
 
 ### Local Schema Implementation
 
-All token files reference a local DTCG [2025](../steps/2025-12-20-step.md).10 compliant schema:
+All token files reference a local DTCG [2025.10](../steps/2025-12-20-step.md) compliant schema:
 
 ```json
 {
@@ -268,7 +280,7 @@ All token files reference a local DTCG [2025](../steps/2025-12-20-step.md).10 co
 ```
 
 ### Schema Features
-- ✅ **DTCG [2025](../steps/2025-12-20-step.md).10 Compliant** - Based on official specification
+- ✅ **DTCG [2025.10](../steps/2025-12-20-step.md) Compliant** - Based on official specification
 - ✅ **Local Validation** - No external dependencies
 - ✅ **IDE Support** - JSON schema validation in editors
 - ✅ **Future-Proof** - Can be updated when official schema is published

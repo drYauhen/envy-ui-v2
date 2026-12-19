@@ -1,10 +1,14 @@
 # ADR Workflow
 
 **Document ID:** workflow-adr-workflow
+**Status:** Active
+**Date:** 2026-01-15
 **Last Updated:** 2026-01-15
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Workflow
 
-
+---
 Complete guide to writing and managing Architectural Decision Records (ADR) in Envy UI.
 
 ## Overview
@@ -87,6 +91,12 @@ docs/adr/ADR-0027-figma-migration-strategy.md
 - Decision statements must reflect the named owner (use first-person singular: "I decided...", "I intentionally chose...")
 - Use impersonal language for system behavior and established facts ("The system assumes...", "This decision establishes...")
 - Avoid collective language ("we", "our", "we assume", "we believe") in all ADR content
+- When examples use a specific component (for example Button, Switch, chart adapter), explicitly label it as a **representative/reference implementation** so the ADR is read as architecture-wide, not component-limited.
+
+**Generalization vs example boundary (required):**
+- Architecture decisions and consequences must be phrased in system-level terms.
+- Component/library names are allowed only as representative validation examples and must be explicitly marked as such.
+- Do not frame a general ADR as if its scope is only one component unless the ADR is intentionally component-scoped.
 
 ### Formatting Rules
 
@@ -122,15 +132,24 @@ docs/adr/ADR-0027-figma-migration-strategy.md
 4. **Related field rules:**
    - **Field name:** Always use `**Related:**` (not "Related ADRs" or other variants)
    - **Format:** Multi-line list with `-` markers (not `*`)
-   - **Link format:** `- [ADR-XXXX](./ADR-XXXX-title.md) — Title`
+   - **Link format:** `- [DOC-ID](path) — Title`
    - **Separator:** Use em-dash `—` (not hyphen `-` or parentheses `()`)
    - **Trailing spaces:** Each line should end with 2 spaces for markdown line breaks
    - **Blank line:** Must have blank line after `**Related:**` before list items
+   - **Scope:** Keep `Related` as curated architecture context (typically 3-7 links), not full bibliography
 
 5. **Why trailing spaces matter:**
    - Markdown requires 2 trailing spaces for line breaks
    - Without them, fields run together on the same line
    - Validation script checks for this automatically
+
+6. **References -> Internal Documents format (required):**
+   - Each entry must include link + document title:
+     - `- [DOC-ID](path) — Document Title`
+   - Do not use link-only entries (for example, `- [ADR-XXXX](./ADR-XXXX-title.md)`).
+   - Use em-dash `—` between link and title.
+   - This is the full internal citation list for the ADR body.
+   - Every link listed in `Related` should also appear here.
 
 ### Step 3: Ensure Canonical Format
 
@@ -275,6 +294,11 @@ All ADR stories use `title: 'Docs/ADR'` to group them together.
    - ✅ Mermaid diagrams render correctly
    - ✅ Links to other ADRs work
 
+8. **Validate generalization clarity:**
+   - ✅ `Decision` and `Consequences` remain architecture-wide
+   - ✅ Component mentions are labeled as representative examples
+   - ✅ No accidental component-only framing in a general ADR
+
 ### File Naming Consistency
 
 **Critical: File name must match exactly:**
@@ -306,6 +330,21 @@ All ADR stories use `title: 'Docs/ADR'` to group them together.
 3. **In Related section:**
    - List all referenced ADRs
    - Use consistent format with em-dash separator
+
+**When adding links to References -> Internal Documents:**
+1. **Format:**
+   ```markdown
+   - [ADR-XXXX](./ADR-XXXX-descriptive-title.md) — Document Title
+   ```
+2. **Check:**
+   - ✅ Link exists and resolves
+   - ✅ Title text is present after link
+   - ✅ No link-only entries
+
+**When curating header `Related`:**
+1. **Use only architecture-critical context links** (depends on, extends, constrains, supersedes).
+2. **Do not duplicate full bibliography** in header.
+3. **Ensure subset rule:** every `Related` link must also be present in `References -> Internal Documents`.
 
 **When adding links to Architecture documents:**
 
@@ -422,11 +461,13 @@ When creating a new ADR:
 - **Title Case:** Automatically applied during generation (UI, API, CSS, etc.)
 - **Metadata:** Rendered as structured definition list with callout component
 - **Links:** Always verify target files exist before creating links
+- **Related semantics:** Header `Related` is curated architectural context, not a complete source list
+- **References quality:** In `References -> Internal Documents`, every entry must include `- [Link](path) — Document Title` (no link-only lines)
 
 ### Title Case Reminder
 
 Common acronyms that should be uppercase:
-- UI, API, CSS, HTML, ARIA, DOM, JSX, TSX, AI, ML, UX, DX
+- UI, API, CSS, HTML, ARIA, DOM, JSX, TSX, AI, ML, UX, DX, DTCG, WCAG
 
 Common small words that should be lowercase:
 - and, or, the, of, in, on, at, to, for, with, vs, as, by

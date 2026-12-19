@@ -1,4 +1,4 @@
--- Таблица для секций меню
+-- Menu sections table
 CREATE TABLE IF NOT EXISTS navigation_sections (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   key TEXT UNIQUE NOT NULL,
@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS navigation_sections (
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- Таблица для элементов меню
+-- Menu items table
 CREATE TABLE IF NOT EXISTS navigation_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   section_key TEXT NOT NULL,
@@ -26,19 +26,19 @@ CREATE TABLE IF NOT EXISTS navigation_items (
   UNIQUE(section_key, key)
 );
 
--- Таблица для контента страниц
+-- Page content table
 CREATE TABLE IF NOT EXISTS page_content (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   page_key TEXT UNIQUE NOT NULL,
   title TEXT NOT NULL,
   content TEXT,
-  metadata TEXT, -- JSON для дополнительных данных (icon, section и т.д.)
+  metadata TEXT, -- JSON for extra data (icon, section, etc.)
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (page_key) REFERENCES navigation_items(key)
 );
 
--- Индексы для производительности
+-- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_sections_order ON navigation_sections(order_index);
 CREATE INDEX IF NOT EXISTS idx_items_section ON navigation_items(section_key);
 CREATE INDEX IF NOT EXISTS idx_items_order ON navigation_items(section_key, order_index);

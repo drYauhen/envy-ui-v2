@@ -1,11 +1,14 @@
 # AI Agent Documentation Guide
 
 **Document ID:** guide-ai-agent-documentation
-**Last Updated:** 2026-01-15
+**Status:** Active
+**Date:** 2026-01-15
+**Last Updated:** 2026-04-08
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Guide
 
 ---
-
 **Purpose:** Complete reference guide for AI agents working with documentation in Envy UI.
 
 ## Overview
@@ -63,9 +66,29 @@ All document titles follow proper English Title Case with technical acronym pres
 
 ## Context
 ...
+
+## References
+
+### Internal Documents
+- [ADR-XXXX](./ADR-XXXX-title.md) — Related ADR Title
+- [ARCH-category-XXX](../architecture/ARCH-category-XXX-title.md) — Related Architecture Document
+
+### External Standards
+- <https://example.com/standard>
 ```
 
 **Mandatory fields:** Status, Date, Last Updated, Owner, Assistance, Related
+
+**`Related` vs `References -> Internal Documents` (required intent):**
+- `Related` is curated architectural context for the decision (depends on, extends, constrains, supersedes).
+- `References -> Internal Documents` is the full internal citation list used in ADR content.
+- Every link in `Related` must also appear in `References -> Internal Documents`.
+
+**ADR reference formatting rule (required):**
+- In `**Related:**`, each item must include link + document title (no link-only entries).
+- In `### Internal Documents`, each item must include link + document title.
+- Do not use link-only entries such as `- [ADR-XXXX](./ADR-XXXX-title.md)`.
+- Use em-dash `—` as the separator between link and title.
 
 **Authorial voice rules:**
 - Decision statements use first-person singular to match the named owner ("I decided...", "I intentionally chose...")
@@ -98,6 +121,24 @@ All document titles follow proper English Title Case with technical acronym pres
 ```
 
 **Mandatory fields:** Document ID, Status, Date, Last Updated, Owner, Assistance, Category, Related
+
+### Migration Logs (Third-Party Dependency Changes)
+
+**Location:** `docs/migrations/`  
+**Naming:** `YYYY-MM-DD-<upgrade-scope>.md`
+
+Use migration logs as the operational change log for third-party package/dependency upgrades only.
+
+Minimum required content:
+- upgraded package versions (`from -> to`);
+- impacted files/modules;
+- risk class (`Low | Medium | High`);
+- validation commands and outcomes;
+- residual risk/follow-up notes.
+
+For governance and process rules, follow:
+- [ADR-0049](adr/ADR-0049-dependency-upgrade-governance-and-traceability.md)
+- [WORKFLOW-010](workflows/WORKFLOW-010-dependency-upgrade-workflow.md)
 
 ## Complete Workflow for Creating/Updating Documents
 
@@ -171,7 +212,7 @@ Checks:
 ### Acronyms (Always Uppercase)
 
 **Technical:**
-UI, API, CSS, HTML, ARIA, DOM, HTTP, HTTPS, URL, URI, SVG, XML, JSON, REST, AJAX, CORS
+UI, API, CSS, HTML, ARIA, DOM, HTTP, HTTPS, URL, URI, SVG, XML, JSON, REST, AJAX, CORS, WCAG, DTCG
 
 **JavaScript/TypeScript:**
 JS, JSX, TS, TSX, NPM, CLI, SDK
@@ -189,7 +230,7 @@ UX, DX
 RGB, RGBA, HSL, HSLA
 
 **Other:**
-ID, IDs, UUID, GUID
+ID, IDs, UUID, GUID, DTCG
 
 ### Small Words (Lowercase Unless First/Last)
 
@@ -428,6 +469,13 @@ ls docs/architecture/ARCH-tokens-005-token-naming.md
 - `./file.md` - Same directory
 - `../category/file.md` - Parent directory, then category
 - `../../other-category/file.md` - Two levels up, then other-category
+
+**Storybook link behavior rule (mandatory):**
+- Write markdown links to source files using normal relative paths.
+- Internal documentation links (`.md`) that map to registered docs open in the current tab.
+- Code-file links (for example `.ts`, `.tsx`, `.js`, `.mjs`, `.css`, `.json`) open via Source File Viewer in a new tab.
+- External links and unregistered files open in a new tab with external-link indicator styling.
+- Do not hardcode Storybook URLs (`?path=/story/...` or `iframe.html?id=...`) in markdown documents.
 
 #### Common Link Errors and Fixes
 

@@ -1,10 +1,14 @@
 # Storybook Workflow
 
 **Document ID:** workflow-storybook-workflow
-**Last Updated:** 2026-01-10
+**Status:** Active
+**Date:** 2026-01-10
+**Last Updated:** 2026-04-08
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Workflow
 
-
+---
 Complete guide to working with Storybook in Envy UI.
 
 ## Overview
@@ -72,6 +76,13 @@ stories/
 ## Navigation Configuration
 
 Storybook navigation is controlled by `.storybook/navigation.config.ts`.
+
+### Storybook Customization Policy
+
+- Treat `.storybook/main.ts` as a thin wiring/config entrypoint only.
+- Put all custom runtime logic (Vite middleware/plugins, custom endpoints, upgrade-sensitive behavior) into dedicated files under `.storybook/plugins/`.
+- Do not place large custom implementations directly in `main.ts`; import and register plugin modules instead.
+- This policy reduces Storybook upgrade risk by isolating custom code from framework configuration.
 
 ### Section Order
 
@@ -341,6 +352,7 @@ Documentation metadata and link resolution are centralized:
 - **Single source of truth:** `stories/viewers/docs/docs-registry.ts`
 - **Storybook link mapping:** Set `storybookId` for any doc that has a Storybook story
 - **Link rendering:** `DocViewer` uses the registry to map markdown links to Storybook routes
+- **Navigation policy:** Registered Storybook docs open in the current tab (Storybook shell preserved); external/unregistered links open in a new tab
 
 **Example locations:**
 - `tokens/contexts/app/README.md` - App context documentation

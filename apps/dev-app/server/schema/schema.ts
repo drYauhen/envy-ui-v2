@@ -14,14 +14,14 @@ const NavigationItemType = new GraphQLObjectType({
     isActive: { 
       type: GraphQLBoolean,
       resolve: (parent) => {
-        // SQLite возвращает boolean как числа (0/1), преобразуем в boolean
+        // SQLite returns booleans as numbers (0/1); convert to boolean
         return parent.is_active === 1 || parent.is_active === true;
       },
     },
     isDisabled: { 
       type: GraphQLBoolean,
       resolve: (parent) => {
-        // SQLite возвращает boolean как числа (0/1), преобразуем в boolean
+        // SQLite returns booleans as numbers (0/1); convert to boolean
         return parent.is_disabled === 1 || parent.is_disabled === true;
       },
     },
@@ -47,7 +47,7 @@ const NavigationSectionType = new GraphQLObjectType({
       type: new GraphQLList(NavigationItemType),
       resolve: (parent) => {
         const db = getDatabase();
-        // Получаем все элементы, включая неактивные, чтобы клиент мог фильтровать
+        // Return all items, including inactive ones, so the client can filter
         return db.prepare(`
           SELECT * FROM navigation_items 
           WHERE section_key = ?

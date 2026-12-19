@@ -16,7 +16,7 @@ The system supports a prefixing scheme across CSS variables, data attributes, an
 
 ## Decision
 
-I decided to unify the active prefix usage and token semantic root to a single canonical source prefix: **eui** (Envisio UI). The prefix system remains in place as an abstraction, but it will resolve to a single prefix for now.
+I decided to unify the active prefix usage and token semantic root to a single canonical source prefix: **eui** (Envy UI). The prefix system remains in place as an abstraction, but it will resolve to a single prefix for now.
 
 ## Rationale
 
@@ -47,7 +47,7 @@ This ADR has been **fully implemented** with a unified prefix system that elimin
 - **Prefix Resolution**: All generators and components read from `system.meta.json` with fallback to `'eui'`
 - **Consistency Enforcement**: Single prefix eliminates divergence between semantic and runtime flows
 - **Future Expansion Ready**: Prefix abstraction remains intact for potential future multi-prefix scenarios
-- **Global Uniqueness**: "eui" is short, readable, and globally unique for the Envisio UI design system
+- **Global Uniqueness**: "eui" is short, readable, and globally unique for the Envy UI design system
 
 ### Architecture Benefits Achieved
 - **Cognitive Load Reduction**: Single prefix eliminates mental overhead of multiple naming schemes

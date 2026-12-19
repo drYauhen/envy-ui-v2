@@ -1,11 +1,14 @@
 # Documentation Guide
 
 **Document ID:** guide-docs-guide
-**Last Updated:** 2026-01-15
+**Status:** Active
+**Date:** 2026-01-15
+**Last Updated:** 2026-04-08
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
 **Category:** Guide
 
 ---
-
 **CRITICAL:** This guide applies to ALL documents in `docs/`, not just ADR.
 
 **For AI Agents:** See [AI-AGENT-DOCUMENTATION-GUIDE](AI-AGENT-DOCUMENTATION-GUIDE.md) for complete step-by-step workflow instructions.
@@ -25,6 +28,8 @@ All non-ADR documentation metadata must be defined here FIRST:
 
 **ADR exception:** ADR metadata lives in `stories/viewers/docs/adr-list-data.ts` (single source of truth) and is imported into the registry for link mapping and Storybook navigation. Only ADR guide documents ([README](workflows/README.md), [AGENT-GUIDE](adr/AGENT-GUIDE.md), TEMPLATE) should be registered manually.
 
+**Migrations metadata:** Migration metadata lives in `stories/viewers/docs/migration-data.ts` and is imported into the registry for link mapping and Storybook navigation.
+
 ## Excluded Directories
 
 The following directories are intentionally excluded from Storybook registry and link validation warnings:
@@ -42,6 +47,7 @@ Docs are organized by section. Each section can have an overview story that list
 - `Docs/ADR` - Historical decisions
 - `Docs/Architecture` - Current rules and standards
 - `Docs/Workflows` - How to work with the system
+- `Docs/Migrations` - Third-party dependency migration records
 - `Docs/Tokens` - Token references and tooling
 
 **Overview pages (recommended):**
@@ -58,22 +64,22 @@ Docs are organized by section. Each section can have an overview story that list
   - `stories/docs/adr/ADR-0001-react-aria-headless.stories.tsx`
 - **Export names:** camelCase (e.g., `ReactAriaasHeadlessAccessibilityFoundation`)
 
-### Architecture документы:
+### Architecture documents:
 - **Markdown:** `docs/architecture/ARCH-category-XXX-description.md`
 - **Stories:** `stories/docs/architecture/ARCH-category-XXX-description.stories.tsx`
 - **Examples:**
   - `docs/architecture/ARCH-tokens-001-color-system-architecture-rules.md`
   - `stories/docs/architecture/ARCH-tokens-001-color-system-architecture-rules.stories.tsx`
-- **Export names:** PascalCase с префиксом (e.g., `ARCHTokens001ColorSystemArchitectureRules`)
+- **Export names:** PascalCase with prefix (e.g., `ARCHTokens001ColorSystemArchitectureRules`)
 
-### Будущие секции:
-Следуют **Architecture паттерну** с соответствующими префиксами:
-- `WORK-*` для workflows
-- `GUIDE-*` для guides
-- `TOKEN-*` для tokens
-- И т.д.
+### Future sections:
+Follow the **Architecture pattern** with matching prefixes:
+- `WORK-*` for workflows
+- `GUIDE-*` for guides
+- `TOKEN-*` for tokens
+- And so on.
 
-**Все секции должны иметь consistent именование файлов и структуру.**
+**All sections must use consistent file naming and structure.**
 
 ## Workflow for New Document
 
@@ -199,7 +205,18 @@ For any doc that has a Storybook story:
 - Add `storybookId` to its registry entry
 - Use the Storybook story id format, for example: `docs-architecture--accessibility-reference`
 
-However, ADR guide documents ([README](workflows/README.md).md, [AGENT-GUIDE](adr/AGENT-GUIDE.md).md, TEMPLATE.md) must be manually registered.
+**Navigation/open behavior (mandatory):**
+- Internal documentation links (`.md`) that resolve to a registered Storybook document open in the current tab and keep Storybook shell navigation.
+- Code-file links (for example `.ts`, `.tsx`, `.js`, `.mjs`, `.css`, `.json`) are routed to Source File Viewer and open in a new tab.
+- External links and links to files not registered in Storybook open in a new tab and are rendered with external-link styling.
+- In markdown, always write normal source links. Do not hardcode Storybook URLs (`?path=/story/...` or `iframe.html?id=...`).
+
+**Examples:**
+- Internal registered doc: `[ADR-0045](adr/ADR-0045-dtcg-resolver-adoption-and-phased-migration.md)`
+- Code file: `[resolver normalization](../style-dictionary/utils/resolver-normalization.js)`
+- External reference: `[WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/)`
+
+However, ADR guide documents ([README](workflows/README.md), [AGENT-GUIDE](adr/AGENT-GUIDE.md), templates) must be manually registered.
 
 ## Mermaid Diagrams (All Docs)
 
@@ -253,6 +270,7 @@ When creating/modifying document:
 - [ ] Created/updated markdown file
 - [ ] Ran `npm run docs:validate` (no broken links)
 - [ ] Verified links work correctly
+- [ ] Verified link behavior: registered docs open same-tab, external/unregistered open new-tab
 - [ ] Checked cross-references are valid
 
 ## Troubleshooting

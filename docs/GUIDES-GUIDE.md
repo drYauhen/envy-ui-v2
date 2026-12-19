@@ -1,5 +1,14 @@
 # Guides Documentation Guide
 
+**Document ID:** guide-guides-documentation-guide
+**Status:** Active
+**Date:** 2026-04-04
+**Last Updated:** 2026-04-06
+**Owner:** Eugene Goncharov
+**Assistance:** AI-assisted drafting (human-reviewed)
+**Category:** Guide
+
+---
 ## Overview
 
 This guide explains how to contribute to and maintain the Guides documentation in Envy UI.
@@ -123,10 +132,11 @@ Each guide should include:
 
 ## Tools and Resources
 
-- **Template**: Use [GUIDES-TEMPLATE](GUIDES-TEMPLATE.md).md for new guides
+- **Template**: Use [GUIDES-TEMPLATE](GUIDES-TEMPLATE.md) for new guides
 - **Validation**: Run `npm run docs:validate` to check links
 - **Preview**: Use Storybook to test embedded examples
 - **Analytics**: Track guide usage and effectiveness
+- **Link behavior**: Registered `.md` docs open in current Storybook tab; code-file links open via Source File Viewer in new tab; external/unregistered links open in new tab
 
 ## Best Practices
 

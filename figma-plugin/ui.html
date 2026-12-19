@@ -455,7 +455,7 @@
           confirmButton.disabled = true;
           status.textContent = 'Preparing summary...';
           
-          // Извлечь все уникальные моды из всех коллекций
+          // Collect all unique modes across collections
           const allModes = new Set();
           if (payload.collections) {
             payload.collections.forEach(collection => {
@@ -467,7 +467,7 @@
           
           console.log('[UI] Found modes:', Array.from(allModes));
           
-          // Показать дропдаун и заполнить опциями
+          // Show the dropdown and populate options
           const defaultModeSelector = document.getElementById('defaultModeSelector');
           const defaultModeSelect = document.getElementById('defaultModeSelect');
           
@@ -475,15 +475,15 @@
           console.log('[UI] defaultModeSelect:', defaultModeSelect);
           
           if (allModes.size > 0 && defaultModeSelector && defaultModeSelect) {
-            // Очистить старые опции (кроме первой пустой)
+            // Clear old options (except the first empty one)
             defaultModeSelect.innerHTML = '<option value="">Select default mode...</option>';
             
-            // Добавить опции для каждого мода
+            // Add an option for each mode
             Array.from(allModes).sort().forEach(mode => {
               const option = document.createElement('option');
               option.value = mode;
               option.textContent = mode;
-              // По умолчанию выбрать app-default, если он есть
+              // Select app-default by default if present
               if (mode === 'app-default') {
                 option.selected = true;
               }
@@ -815,14 +815,14 @@
         } else if (message.type === 'snapshot-ready') {
           const snapshot = message.payload;
           
-          // Показать summary
+          // Show summary
           if (snapshotCollectionsCount) snapshotCollectionsCount.textContent = snapshot.summary.totalCollections;
           if (snapshotVariablesCount) snapshotVariablesCount.textContent = snapshot.summary.totalVariables;
           if (snapshotUsagesCount) snapshotUsagesCount.textContent = snapshot.summary.totalUsages;
           if (snapshotVariablesWithUsagesCount) snapshotVariablesWithUsagesCount.textContent = snapshot.summary.variablesWithUsages;
           if (snapshotSummary) snapshotSummary.style.display = 'block';
           
-          // Показать JSON
+          // Show JSON
           if (snapshotJson) snapshotJson.value = JSON.stringify(snapshot, null, 2);
           if (snapshotResult) snapshotResult.style.display = 'block';
           

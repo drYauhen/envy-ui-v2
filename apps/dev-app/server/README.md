@@ -1,54 +1,54 @@
 # Dev App GraphQL Server
 
-GraphQL сервер с SQLite базой данных для управления навигационным меню в dev-app.
+GraphQL server backed by SQLite that manages the navigation menu of the dev app.
 
-## Структура
+## Structure
 
-- `index.ts` - GraphQL сервер (GraphQL Yoga)
-- `db/` - База данных SQLite
-  - `database.ts` - Подключение и запросы к БД
-  - `init.sql` - SQL схема
-  - `seed.ts` - Начальные данные
-- `schema/` - GraphQL схема
-  - `schema.ts` - Схема, типы и resolvers
+- `index.ts` - GraphQL server (GraphQL Yoga)
+- `db/` - SQLite database
+  - `database.ts` - Connection and queries
+  - `init.sql` - SQL schema
+  - `seed.ts` - Seed data
+- `schema/` - GraphQL schema
+  - `schema.ts` - Schema, types and resolvers
 
-## Установка
+## Install
 
 ```bash
 cd server
 npm install
 ```
 
-## Инициализация базы данных
+## Initialize the database
 
 ```bash
 npm run db:init
 ```
 
-Это создаст базу данных `db/database.sqlite` и заполнит её начальными данными.
+This creates `db/database.sqlite` and fills it with seed data.
 
-## Запуск
+## Run
 
-### Только сервер
+### Server only
 ```bash
 npm run dev
 ```
 
-Сервер будет доступен на `http://localhost:3001/graphql`
+The server is available at `http://localhost:3001/graphql`.
 
-### Вместе с фронтендом
-Из корня `apps/dev-app/`:
+### Together with the frontend
+From `apps/dev-app/`:
 ```bash
 npm run dev:all
 ```
 
-Это запустит и фронтенд (Vite) и GraphQL сервер одновременно.
+This starts both the frontend (Vite) and the GraphQL server.
 
 ## GraphQL Playground
 
-После запуска сервера откройте `http://localhost:3001/graphql` для доступа к GraphQL Playground.
+Once the server is running, open `http://localhost:3001/graphql` to use the GraphQL Playground.
 
-### Пример запроса
+### Example query
 
 ```graphql
 query {
@@ -66,7 +66,7 @@ query {
 }
 ```
 
-### Пример mutation
+### Example mutation
 
 ```graphql
 mutation {
@@ -85,31 +85,30 @@ mutation {
 ## API Endpoints
 
 - `POST /graphql` - GraphQL endpoint
-- `GET /graphql` - GraphQL Playground (только в dev режиме)
+- `GET /graphql` - GraphQL Playground (dev mode only)
 
-## База данных
+## Database
 
-База данных SQLite хранится в `db/database.sqlite`. 
+The SQLite database is stored in `db/database.sqlite`.
 
-**Важно:** Файл базы данных добавлен в `.gitignore` и не будет коммититься в репозиторий.
+**Note:** The database file is listed in `.gitignore` and is never committed.
 
-## Структура БД
+## Database schema
 
 ### navigation_sections
 - `id` - Primary key
-- `key` - Уникальный ключ секции
-- `title` - Название секции
-- `order_index` - Порядок отображения
+- `key` - Unique section key
+- `title` - Section title
+- `order_index` - Display order
 
 ### navigation_items
 - `id` - Primary key
-- `section_key` - Связь с секцией
-- `key` - Уникальный ключ элемента
-- `label` - Текст элемента
-- `icon` - Имя иконки
-- `badge` - Бейдж (опционально)
-- `route_path` - Путь для навигации
-- `order_index` - Порядок в секции
-- `is_active` - Активен ли элемент
-- `is_disabled` - Отключен ли элемент
-
+- `section_key` - Parent section
+- `key` - Unique item key
+- `label` - Item text
+- `icon` - Icon name
+- `badge` - Badge (optional)
+- `route_path` - Navigation path
+- `order_index` - Order within the section
+- `is_active` - Whether the item is active
+- `is_disabled` - Whether the item is disabled

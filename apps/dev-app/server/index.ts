@@ -3,14 +3,14 @@ import { createServer } from 'http';
 import { schema } from './schema/schema.js';
 import { initDatabase } from './db/database.js';
 
-// Инициализация БД
+// Initialize database
 initDatabase();
 
 const yoga = createYoga({
   schema,
-  graphiql: true, // GraphQL Playground для разработки
+  graphiql: true, // GraphQL Playground for development
   cors: {
-    origin: ['http://localhost:5173'], // Разрешить запросы с фронтенда
+    origin: ['http://localhost:5173'], // Allow requests from the frontend
     credentials: true,
   },
 });
